@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | HEMORA{% endblock %}
+
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME SECTION -->
+
+<div class="dashboard-welcome">
+
+    <div>
+        <span class="eyebrow">OVERVIEW / DASHBOARD</span>
+
+        <h1>
+            Welcome back, {{ session.get('admin_username', 'Administrator') }}.
+        </h1>
+
+        <p>
+            Here's an overview of your blood bank management system.
+        </p>
+    </div>
+
+    <div class="welcome-date">
+        <i data-lucide="calendar-days"></i>
+        <span id="dashboard-date"></span>
+    </div>
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="quick-actions">
+
+    <a href="{{ url_for('add_donor') }}" class="quick-action">
+        <i data-lucide="user-plus"></i>
+        <span>Register Donor</span>
+        <i data-lucide="arrow-up-right"></i>
+    </a>
+
+    <a href="{{ url_for('donations') }}" class="quick-action">
+        <i data-lucide="droplet"></i>
+        <span>Record Donation</span>
+        <i data-lucide="arrow-up-right"></i>
+    </a>
+
+    <a href="{{ url_for('hospitals') }}" class="quick-action">
+        <i data-lucide="building-2"></i>
+        <span>Manage Hospitals</span>
+        <i data-lucide="arrow-up-right"></i>
+    </a>
+
+    <a href="{{ url_for('blood_requests') }}" class="quick-action">
+        <i data-lucide="clipboard-list"></i>
+        <span>View Requests</span>
+        <i data-lucide="arrow-up-right"></i>
+    </a>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <span>Total Donors</span>
+            <div class="stat-icon">
+                <i data-lucide="users"></i>
+            </div>
+        </div>
+
+        <h2>{{ total_donors }}</h2>
+
+        <div class="stat-bottom">
+            <span class="stat-description">Registered donors</span>
+            <span class="stat-change">DONORS</span>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <span>Total Donations</span>
+            <div class="stat-icon">
+                <i data-lucide="heart-pulse"></i>
+            </div>
+        </div>
+
+        <h2>{{ total_donations }}</h2>
+
+        <div class="stat-bottom">
+            <span class="stat-description">Recorded donations</span>
+            <span class="stat-change">TOTAL</span>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <span>Available Units</span>
+            <div class="stat-icon">
+                <i data-lucide="droplet"></i>
+            </div>
+        </div>
+
+        <h2>{{ total_units }}</h2>
+
+        <div class="stat-bottom">
+            <span class="stat-description">Across all blood groups</span>
+            <span class="stat-change">IN STOCK</span>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <span>Pending Requests</span>
+            <div class="stat-icon">
+                <i data-lucide="clock"></i>
+            </div>
+        </div>
+
+        <h2>{{ pending_requests }}</h2>
+
+        <div class="stat-bottom">
+            <span class="stat-description">Awaiting review</span>
+            <span class="stat-change">PENDING</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN DASHBOARD GRID -->
+
+<div class="dashboard-grid">
+
+    <!-- BLOOD INVENTORY -->
+
+    <div class="panel inventory-panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h3>Blood Inventory</h3>
+                <p>Current stock across all blood groups</p>
+            </div>
+
+            <a href="{{ url_for('inventory') }}" class="text-link">
+                View inventory
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+
+        </div>
+
+
+        <div class="blood-grid">
+
+            {% for item in inventory %}
+
+            <div class="blood-item">
+
+                <span class="blood-type">
+                    {{ item.blood_group }}
+                </span>
+
+                <h2>{{ item.available_units }}</h2>
+
+                <span class="blood-unit">Units available</span>
+
+            </div>
+
+            {% else %}
+
+            <p>No inventory records available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- REQUEST SUMMARY -->
+
+    <div class="panel request-panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h3>Request Overview</h3>
+                <p>Current hospital requests</p>
+            </div>
+
+            <i data-lucide="clipboard-list"></i>
+
+        </div>
+
+
+        <div class="request-summary">
+
+            <div class="request-row">
+                <span>Pending</span>
+                <strong>{{ pending_requests }}</strong>
+            </div>
+
+            <div class="request-row">
+                <span>Approved</span>
+                <strong>{{ approved_requests }}</strong>
+            </div>
+
+            <div class="request-row">
+                <span>Fulfilled</span>
+                <strong>{{ fulfilled_requests }}</strong>
+            </div>
+
+            <div class="request-row">
+                <span>Rejected</span>
+                <strong>{{ rejected_requests }}</strong>
+            </div>
+
+        </div>
+
+
+        <a href="{{ url_for('blood_requests') }}"
+           class="btn btn-outline full-width">
+
+            Manage Requests
+            <i data-lucide="arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT DONATIONS -->
+
+<div class="panel activity-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h3>Recent Donations</h3>
+            <p>Latest donation records</p>
+        </div>
+
+        <a href="{{ url_for('donations') }}" class="text-link">
+            View all
+            <i data-lucide="arrow-up-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>DONOR</th>
+                    <th>DONOR ID</th>
+                    <th>BLOOD GROUP</th>
+                    <th>DATE</th>
+                    <th>QUANTITY</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for donation in recent_donations %}
+
+                <tr>
+
+                    <td>
+                        <div class="table-person">
+
+                            <div class="table-avatar">
+                                {{ donation.full_name[:2]|upper }}
+                            </div>
+
+                            <span>{{ donation.full_name }}</span>
+
+                        </div>
+                    </td>
+
+                    <td>#DNR{{ donation.donor_id }}</td>
+
+                    <td>
+                        <strong>{{ donation.blood_group }}</strong>
+                    </td>
+
+                    <td>
+                        {{ donation.donation_date.strftime('%d %b %Y') if donation.donation_date else '-' }}
+                    </td>
+
+                    <td>{{ donation.units }} Units</td>
+
+                    <td>
+
+                        {% if donation.screening_status == 'Approved' %}
+
+                        <span class="status-badge status-success">
+                            Approved
+                        </span>
+
+                        {% else %}
+
+                        <span class="status-badge status-pending">
+                            {{ donation.screening_status }}
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" style="text-align: center;">
+                        No donation records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- DASHBOARD DATE SCRIPT -->
+
+<script>
+    const dateElement = document.getElementById("dashboard-date");
+
+    if (dateElement) {
+        const today = new Date();
+
+        dateElement.textContent = today.toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+</script>
+
+{% endblock %}

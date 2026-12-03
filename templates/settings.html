@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Settings | HEMORA{% endblock %}
+
+{% block breadcrumb %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <!-- PAGE HEADER -->
+    <div class="settings-header">
+        <div>
+            <span class="settings-label">PREFERENCES</span>
+            <h1>Settings</h1>
+            <p>Manage your account and application information.</p>
+        </div>
+    </div>
+
+
+    <!-- ADMIN PROFILE -->
+    <div class="settings-card">
+
+        <div class="settings-card-heading">
+            <div class="settings-icon">
+                <i data-lucide="user-round"></i>
+            </div>
+
+            <div>
+                <h3>Administrator Profile</h3>
+                <p>Your account information.</p>
+            </div>
+        </div>
+
+        <div class="settings-profile">
+
+            <div class="settings-avatar">
+                {{ admin_username[0]|upper }}
+            </div>
+
+            <div class="settings-profile-info">
+                <h2>{{ admin_username }}</h2>
+                <span>Super Administrator</span>
+            </div>
+
+            <div class="settings-account-status">
+                <span class="status-dot"></span>
+                Active Account
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- APPLICATION INFORMATION -->
+    <div class="settings-card">
+
+        <div class="settings-card-heading">
+            <div class="settings-icon">
+                <i data-lucide="monitor"></i>
+            </div>
+
+            <div>
+                <h3>Application Information</h3>
+                <p>Details about the HEMORA system.</p>
+            </div>
+        </div>
+
+        <div class="settings-information">
+
+            <div class="settings-info-row">
+                <span>Application Name</span>
+                <strong>HEMORA</strong>
+            </div>
+
+            <div class="settings-info-row">
+                <span>Application Type</span>
+                <strong>Blood Bank Management System</strong>
+            </div>
+
+            <div class="settings-info-row">
+                <span>Backend Framework</span>
+                <strong>Python · Flask</strong>
+            </div>
+
+            <div class="settings-info-row">
+                <span>Database</span>
+                <strong>MySQL</strong>
+            </div>
+
+            <div class="settings-info-row">
+                <span>Interface</span>
+                <strong>Minimal Black & White</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+    <div class="settings-card">
+
+        <div class="settings-card-heading">
+            <div class="settings-icon">
+                <i data-lucide="sliders-horizontal"></i>
+            </div>
+
+            <div>
+                <h3>Quick Actions</h3>
+                <p>Quickly navigate through your workspace.</p>
+            </div>
+        </div>
+
+        <div class="settings-actions">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="settings-action">
+
+                <div>
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Go to Dashboard</span>
+                </div>
+
+                <i data-lucide="arrow-up-right"></i>
+
+            </a>
+
+
+            <a href="{{ url_for('reports') }}"
+               class="settings-action">
+
+                <div>
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>View Reports</span>
+                </div>
+
+                <i data-lucide="arrow-up-right"></i>
+
+            </a>
+
+
+            <a href="{{ url_for('inventory') }}"
+               class="settings-action">
+
+                <div>
+                    <i data-lucide="database"></i>
+                    <span>Manage Inventory</span>
+                </div>
+
+                <i data-lucide="arrow-up-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="settings-footer">
+        HEMORA · Blood Bank Management System
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Donations | HEMORA{% endblock %}
+
+{% block breadcrumb %}Donations{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">DONATION MANAGEMENT</span>
+        <h1>Blood Donations</h1>
+        <p>Record, review and manage donation records.</p>
+    </div>
+</div>
+
+<!-- FLASH MESSAGES -->
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+<!-- DONATION FORM -->
+
+<div class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Record a Donation</h3>
+            <p>Enter the details of a new donation.</p>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('donations') }}" class="donation-form">
+
+        <div class="form-group">
+            <label>Select Donor</label>
+
+            <select name="donor_id" id="donor_id" required>
+                <option value="">Choose a donor</option>
+
+                {% for donor in donors %}
+                    <option value="{{ donor.donor_id }}"
+                            data-blood-group="{{ donor.blood_group }}">
+                        {{ donor.full_name }} ({{ donor.blood_group }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Blood Group</label>
+            <input type="text"
+                   name="blood_group"
+                   id="blood_group"
+                   placeholder="Select a donor first"
+                   readonly
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Units Donated</label>
+            <input type="number"
+                   name="units"
+                   step="0.01"
+                   min="0.01"
+                   placeholder="Enter units"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Donation Date</label>
+            <input type="date"
+                   name="donation_date"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Screening Status</label>
+
+            <input type="text"
+                   value="Pending"
+                   readonly>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Record Donation
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- DONATION HISTORY -->
+
+<div class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Donation History</h3>
+            <p>{{ donation_records|length }} donation records</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>DONATION ID</th>
+                    <th>DONOR NAME</th>
+                    <th>BLOOD GROUP</th>
+                    <th>UNITS</th>
+                    <th>DATE</th>
+                    <th>SCREENING STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for donation in donation_records %}
+
+                <tr>
+
+                    <td>#{{ donation.donation_id }}</td>
+
+                    <td>{{ donation.full_name }}</td>
+
+                    <td>{{ donation.blood_group }}</td>
+
+                    <td>{{ donation.units }}</td>
+
+                    <td>{{ donation.donation_date }}</td>
+
+                    <td>
+                        {% if donation.screening_status == 'Approved' %}
+                            <span class="donation-status approved">
+                                Approved
+                            </span>
+
+                        {% elif donation.screening_status == 'Rejected' %}
+                            <span class="donation-status rejected">
+                                Rejected
+                            </span>
+
+                        {% else %}
+                            <span class="donation-status pending">
+                                Pending
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if donation.screening_status == 'Pending' %}
+
+                        <div class="donation-actions">
+
+                            <form method="POST"
+                                  action="{{ url_for('update_donation', donation_id=donation.donation_id) }}"
+                                  onsubmit="return confirm('Are you sure you want to approve this donation?');">
+
+                                <input type="hidden"
+                                       name="screening_status"
+                                       value="Approved">
+
+                                <button type="submit"
+                                        class="donation-action approve-btn">
+                                    Approve
+                                </button>
+
+                            </form>
+
+
+                            <form method="POST"
+                                  action="{{ url_for('update_donation', donation_id=donation.donation_id) }}"
+                                  onsubmit="return confirm('Are you sure you want to reject this donation?');">
+
+                                <input type="hidden"
+                                       name="screening_status"
+                                       value="Rejected">
+
+                                <button type="submit"
+                                        class="donation-action reject-btn">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        {% else %}
+
+                            <span class="action-completed">Processed</span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        No donation records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- DONOR BLOOD GROUP AUTO-FILL -->
+
+<script>
+
+    const donorSelect = document.getElementById("donor_id");
+    const bloodGroupInput = document.getElementById("blood_group");
+
+    donorSelect.addEventListener("change", function () {
+
+        const selectedOption = this.options[this.selectedIndex];
+
+        bloodGroupInput.value =
+            selectedOption.getAttribute("data-blood-group") || "";
+
+    });
+
+</script>
+
+{% endblock %}

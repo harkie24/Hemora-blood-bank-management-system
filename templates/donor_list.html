@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Donor Directory | HEMORA{% endblock %}
+
+{% block breadcrumb %}Donors{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">DONOR MANAGEMENT</span>
+        <h1>Donor Directory</h1>
+        <p>View and manage registered blood donors.</p>
+    </div>
+
+    <a href="{{ url_for('add_donor') }}" class="btn btn-primary">
+        + Register Donor
+    </a>
+</div>
+
+<div class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>All Donors</h3>
+            <p>{{ donors|length }} donor records found</p>
+        </div>
+    </div>
+
+    <form method="GET" action="{{ url_for('donor_list') }}" class="donor-filters">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search donor name..."
+            value="{{ search }}"
+        >
+
+        <select name="blood_group">
+            <option value="">All Blood Groups</option>
+
+            {% for group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+                <option value="{{ group }}"
+                    {% if selected_blood_group == group %}selected{% endif %}>
+                    {{ group }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-primary">Search</button>
+
+        <a href="{{ url_for('donor_list') }}" class="btn">Clear</a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>DONOR ID</th>
+                    <th>FULL NAME</th>
+                    <th>BLOOD GROUP</th>
+                    <th>PHONE</th>
+                    <th>EMAIL</th>
+                    <th>CITY</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for donor in donors %}
+                <tr>
+                    <td>#{{ donor.donor_id }}</td>
+                    <td>{{ donor.full_name }}</td>
+                    <td>{{ donor.blood_group }}</td>
+                    <td>{{ donor.phone }}</td>
+                    <td>{{ donor.email or '—' }}</td>
+                    <td>{{ donor.city or '—' }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        No donors found.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

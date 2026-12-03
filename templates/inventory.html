@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory | HEMORA{% endblock %}
+
+{% block breadcrumb %}
+Management / Inventory
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Blood Inventory</h1>
+        <p>Monitor available blood stock across all blood groups.</p>
+    </div>
+</div>
+
+<!-- INVENTORY SUMMARY -->
+
+<div class="inventory-summary">
+
+    <div class="inventory-stat">
+        <p>Total Available Units</p>
+        <h2>{{ "%.2f"|format(total_units) }}</h2>
+        <span>Units in inventory</span>
+    </div>
+
+    <div class="inventory-stat">
+        <p>Blood Groups</p>
+        <h2>{{ total_groups }}</h2>
+        <span>Registered blood groups</span>
+    </div>
+
+</div>
+
+
+<!-- BLOOD GROUP INVENTORY -->
+
+<div class="content-card">
+
+    <div class="section-heading">
+        <h2>Stock Overview</h2>
+        <span>{{ total_groups }} blood groups</span>
+    </div>
+
+    <div class="inventory-grid">
+
+        {% for record in inventory_records %}
+
+        <div class="blood-card">
+
+            <div class="blood-card-top">
+                <span class="blood-label">BLOOD GROUP</span>
+                <span class="blood-type">{{ record.blood_group }}</span>
+            </div>
+
+            <div class="blood-card-bottom">
+                <h2>
+                    {{ "%.2f"|format(record.available_units or 0) }}
+                </h2>
+                <p>Available Units</p>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<div class="inventory-note">
+    <strong>Inventory Information</strong>
+    <p>
+        Stock figures are currently displayed from the database.
+        Automatic stock updates will be implemented in the next stage.
+    </p>
+</div>
+
+{% endblock %}

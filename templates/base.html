@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}HEMORA | Blood Bank Management{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i data-lucide="droplet"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>HEMORA</h2>
+                    <span>Blood Management</span>
+                </div>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-nav">
+
+                <div class="nav-section">
+
+                    <p class="nav-heading">OVERVIEW</p>
+
+                    <a href="{{ url_for('dashboard') }}"
+                       class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+
+                    </a>
+
+                </div>
+
+                <div class="nav-section">
+
+                    <p class="nav-heading">MANAGEMENT</p>
+
+                    <a href="{{ url_for('donor_list') }}"
+                       class="nav-link {% if request.endpoint == 'donor_list' %}active{% endif %}">
+                        <i data-lucide="users"></i>
+                        <span>Donors</span>
+                    </a>
+
+                    <a href="{{ url_for('add_donor') }}"
+                       class="nav-link {% if request.endpoint == 'add_donor' %}active{% endif %}">
+                        <i data-lucide="user-plus"></i>
+                        <span>Register Donor</span>
+                    </a>
+
+                    <a href="{{ url_for('donations') }}"
+                       class="nav-link {% if request.endpoint == 'donations' %}active{% endif %}">
+                        <i data-lucide="droplet"></i>
+                        <span>Donations</span>
+                    </a>
+
+                    <a href="{{ url_for('hospitals') }}"
+                       class="nav-link {% if request.endpoint == 'hospitals' %}active{% endif %}">
+                        <i data-lucide="building-2"></i>
+                        <span>Hospitals</span>
+                    </a>
+
+                    <a href="{{ url_for('blood_requests') }}"
+                       class="nav-link {% if request.endpoint == 'blood_requests' %}active{% endif %}">
+                        <i data-lucide="clipboard-list"></i>
+                        <span>Blood Requests</span>
+                    </a>
+
+                    <a href="{{ url_for('inventory') }}"
+                       class="nav-link {% if request.endpoint == 'inventory' %}active{% endif %}">
+                        <i data-lucide="database"></i>
+                        <span>Inventory</span>
+                    </a>
+
+                </div>
+
+                <!-- ANALYTICS -->
+                <div class="nav-section">
+
+                    <p class="nav-heading">ANALYTICS</p>
+
+                    <a href="{{ url_for('reports') }}"
+                       class="nav-link {% if request.endpoint == 'reports' %}active{% endif %}">
+
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        <span>Reports</span>
+
+                    </a>
+
+                </div>
+
+                <!-- PREFERENCES -->
+                <div class="nav-section">
+
+                    <p class="nav-heading">PREFERENCES</p>
+
+                    <a href="{{ url_for('settings') }}"
+                       class="nav-link {% if request.endpoint == 'settings' %}active{% endif %}">
+
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+
+                <div class="admin-avatar">
+                    {{ session.get('admin_username', 'A')[0]|upper }}
+                </div>
+
+                <div class="admin-info">
+                    <h4>{{ session.get('admin_username', 'Administrator') }}</h4>
+                    <span>Blood Bank Admin</span>
+                </div>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit"
+                            class="logout-button"
+                            title="Logout"
+                            aria-label="Logout">
+
+                        <i data-lucide="log-out"></i>
+
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>{% block breadcrumb %}Dashboard{% endblock %}</strong>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-divider"></div>
+
+                    <div class="topbar-profile">
+
+                        <div class="profile-avatar">
+                            {{ session.get('admin_username', 'A')[0]|upper }}
+                        </div>
+
+                        <div class="profile-details">
+                            <strong>{{ session.get('admin_username', 'Administrator') }}</strong>
+                            <span>Super Admin</span>
+                        </div>
+
+                        <i data-lucide="chevron-down"></i>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <section class="page-content">
+
+                {% block content %}
+
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

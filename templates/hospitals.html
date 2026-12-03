@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Hospitals | HEMORA{% endblock %}
+
+{% block breadcrumb %}
+<span>Management</span> / <span>Hospitals</span>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Hospital Management</h1>
+        <p>Register and manage hospitals associated with HEMORA.</p>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="hospital-form">
+    <h2>Register Hospital</h2>
+
+    <form method="POST" action="{{ url_for('hospitals') }}">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Hospital Name *</label>
+                <input type="text" name="hospital_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Address</label>
+                <textarea name="address" rows="3"></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-primary">
+            Register Hospital
+        </button>
+
+    </form>
+</section>
+
+<section class="hospital-directory">
+
+    <div class="section-heading">
+        <h2>Hospital Directory</h2>
+        <span>{{ hospital_records|length }} hospitals</span>
+    </div>
+
+    <form method="GET" action="{{ url_for('hospitals') }}" class="hospital-filters">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search hospital or city..."
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    {% if hospital_records %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hospital Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for hospital in hospital_records %}
+                <tr>
+                    <td>{{ hospital.hospital_id }}</td>
+                    <td>{{ hospital.hospital_name }}</td>
+                    <td>{{ hospital.email or '-' }}</td>
+                    <td>{{ hospital.phone }}</td>
+                    <td>{{ hospital.city or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No hospitals found</h3>
+        <p>Register a hospital to see it in this directory.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
